@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>POCKET OPTION AI SIGNAL PRO</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#07111f;color:white;font-family:Arial,sans-serif}
+header{padding:22px;background:#101e32;text-align:center;border-bottom:1px solid #263c55}
+h1{color:#20d9c2;font-size:25px;margin:0}
+header p{color:#9bb1c9;font-size:12px}
+.container{max-width:850px;margin:25px auto;padding:15px}
+.card{background:#122239;border:1px solid #29415e;border-radius:15px;padding:22px;margin-bottom:18px}
+h2{color:#20d9c2;font-size:19px}
+label{display:block;color:#aabbd0;margin:15px 0 8px}
+select,button{width:100%;padding:14px;border-radius:9px;font-size:16px}
+select{background:#091729;color:white;border:1px solid #3b526e}
+button{background:#12bfae;color:#061722;font-weight:bold;border:0;cursor:pointer;margin-top:18px}
+.signal{text-align:center;padding:30px 10px}
+.signal h2{font-size:32px;margin:12px}
+.call{color:#29e59b}
+.put{color:#ff657a}
+.wait{color:#ffc75e}
+.info{color:#9bb1c9;font-size:13px;line-height:1.7}
+.history{line-height:2;border-top:1px solid #29415e;padding-top:12px}
+footer{text-align:center;color:#758ba4;font-size:12px;padding:25px}
+</style>
+</head>
+<body>
+<header>
+<h1>POCKET OPTION</h1>
+<p>AI SIGNAL PRO DASHBOARD</p>
+</header>
+
+<div class="container">
+<div class="card">
+<h2>⚡ SIGNAL GENERATOR</h2>
+
+<label>Currency Pair</label>
+<select id="pair">
+<option>EUR/USD</option>
+<option>GBP/USD</option>
+<option>USD/JPY</option>
+<option>AUD/USD</option>
+<option>EUR/JPY</option>
+<option>GBP/JPY</option>
+</select>
+
+<label>Timeframe</label>
+<select id="time">
+<option>1 Minute</option>
+<option>5 Minutes</option>
+<option>15 Minutes</option>
+</select>
+
+<button onclick="generate()">GENERATE DEMO SIGNAL</button>
+</div>
+
+<div class="card signal">
+<p class="info">LATEST SIGNAL</p>
+<h2 id="direction" class="wait">WAITING</h2>
+<p id="pairResult">Select a currency pair</p>
+<p id="timeResult">Timeframe: --</p>
+<p id="clock"></p>
+<p class="info" id="status">Press the button to generate a demo signal.</p>
+</div>
+
+<div class="card">
+<h2>📊 SIGNAL HISTORY</h2>
+<div id="history" class="history info">No signals yet.</div>
+</div>
+
+<div class="card">
+<h2>ℹ️ ABOUT PRO</h2>
+<p class="info">
+This is a demonstration signal dashboard.
+It does not receive live market prices or provide
+verified AI predictions. Signals are randomly
+simulated for testing purposes only.
+No automatic trading is performed.
+</p>
+</div>
+</div>
+
+<footer>POCKET OPTION AI SIGNAL PRO © 2026</footer>
+
+<script>
+function generate(){
+ const pair=document.getElementById("pair").value;
+ const time=document.getElementById("time").value;
+ const direction=Math.random()>0.5?"CALL":"PUT";
+ const result=document.getElementById("direction");
+ result.textContent=direction;
+ result.className=direction==="CALL"?"call":"put";
+ document.getElementById("pairResult").textContent=pair;
+ document.getElementById("timeResult").textContent="Timeframe: "+time;
+ const now=new Date().toLocaleTimeString();
+ document.getElementById("clock").textContent="Generated: "+now;
+ document.getElementById("status").textContent=
+ "DEMO ONLY — Not a verified trading signal.";
+ const history=document.getElementById("history");
+ if(history.textContent==="No signals yet.")history.innerHTML="";
+ const item=document.createElement("div");
+ item.textContent=now+" | "+pair+" | "+direction+" | DEMO";
+ history.prepend(item);
+}
+</script>
+</body>
+</html>
